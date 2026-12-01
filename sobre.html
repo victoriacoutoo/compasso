@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compasso · Sobre o projeto</title>
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#f2f5fa;color:#14213a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#10264a;color:#fff;padding:28px 16px}
+header div,main{max-width:720px;margin:auto}header a{color:#cfe0fb}
+h1{margin:8px 0 4px;font-size:1.8rem}header p{margin:0;color:#c3d3ee}
+main{padding:16px}
+section{background:#fff;border:1px solid #dde4ef;border-radius:16px;padding:20px;margin:14px 0}
+h2{margin:0 0 8px;font-size:1.15rem;color:#10264a}
+li{margin:6px 0}
+.botao{display:inline-block;background:#10264a;color:#fff;border-radius:10px;padding:10px 16px;text-decoration:none}
+@media print{header{background:none;color:#000}header p{color:#000}header a,.botao{display:none}section{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header><div><a href="index.html">← Voltar ao Compasso</a><h1>Compasso</h1><p>Seu mês em 30 segundos · Hacklab Glina 2026, desafio 3: Extrato que qualquer um entende</p></div></header>
+<main>
+<section><h2>O problema</h2>
+<p>Quem investe fora do país recebe um extrato com cotas, valores em dólar e movimentações. Ele pode estar certo e, mesmo assim, não responder o básico: <b>ganhei ou perdi? Foi o investimento ou o dólar? Quanto paguei?</b></p></section>
+<section><h2>A solução</h2>
+<p>O Compasso transforma o extrato em um resumo em linguagem do dia a dia. A meta é que a pessoa entenda em 30 segundos três coisas: <b>quanto tem, o que mudou e por quê</b>.</p></section>
+<section><h2>Um exemplo</h2>
+<p>Em novembro, o saldo da Ana (pessoa fictícia) subiu de R$ 34.420,97 para R$ 35.084,49. Parece que ela ganhou. Mas:</p>
+<ul><li>ela colocou R$ 800,00 de dinheiro novo;</li><li>o valor da cota somou R$ 510,41;</li><li>o dólar tirou R$ 592,06;</li><li>taxas e custos tiraram R$ 54,83.</li></ul>
+<p>Ou seja, o investimento <b>perdeu R$ 136,48</b>. O saldo subiu só porque entrou dinheiro novo.</p></section>
+<section><h2>O que dá para fazer</h2>
+<ul>
+<li><b>Visão geral:</b> o saldo e o resultado do mês, explicados pela Lina.</li>
+<li><b>Modo Simples:</b> a história do mês em frases curtas.</li>
+<li><b>Modo Detalhado:</b> o "cabo de guerra" do que puxou para cima e para baixo, com a conta de cada número.</li>
+<li><b>Pergunte à Lina:</b> perguntas prontas sobre o ano, como quais taxas foram pagas.</li>
+<li><b>Extrato e Meu ano:</b> os dados do mês e a evolução em 12 meses.</li>
+<li><b>Aprender:</b> cada termo explicado com os números da própria pessoa.</li>
+<li><b>Relatório:</b> um resumo para guardar ou levar a um assessor.</li>
+<li><b>Acessibilidade:</b> leitura em voz alta e letra maior.</li>
+</ul></section>
+<section><h2>Para quem é</h2>
+<p>Para quem investe e não domina os termos, com ou sem assessor. Quem já entende pode ver os detalhes.</p></section>
+<section><h2>Por que dá para confiar nos números</h2>
+<ul><li>A soma do mês é conferida na própria tela.</li><li>Cada mudança mostra a conta e leva às linhas do extrato.</li><li>Perdas aparecem com o mesmo destaque que ganhos.</li><li>Testes automáticos conferem os 36 extratos.</li><li>A Lina não é uma inteligência artificial: suas frases são montadas por regras a partir dos números.</li></ul></section>
+<section><h2>O que é fictício e o que ainda falta</h2>
+<p>Pessoas, fundo, cotações e taxas são inventados. O Compasso não recomenda investimentos. Nesta versão há um só fundo, não há imposto de renda, não há envio de extrato e as movimentações acontecem no fim do mês.</p>
+<p>Numa versão real, a proposta é a instituição enviar os dados. Enviar um PDF ou usar o Open Finance são caminhos a avaliar.</p>
+<p>O código e os textos iniciais foram gerados com apoio do Claude, uma inteligência artificial da Anthropic.</p></section>
+<p><a class="botao" href="index.html">Experimentar o Compasso</a></p>
+</main>
+</body>
+</html>

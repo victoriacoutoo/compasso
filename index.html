@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compasso</title>
+<style>
+:root{--navy:#10264a;--bg:#f2f5fa;--card:#fff;--ink:#14213a;--mut:#56627a;--line:#dde4ef;--up:#2a78d6;--down:#d03f3f;--tot:#8c99b0;--hl:#eaf2fd;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 16px 0}
+.wrap{max-width:1040px;margin:auto}
+.marca{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:1.35rem;margin:0}h1 small{display:block;font-size:.8rem;font-weight:400;color:#c3d3ee}
+.selo{font-size:.72rem;border:1px solid #4a6390;border-radius:99px;padding:3px 10px;color:#dbe6f8}
+nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:#c3d3ee;padding:10px 12px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{color:#fff;border-color:#7db3f5;font-weight:600}
+main{max-width:1040px;margin:auto;padding:16px}
+.filtros{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:14px}
+.pessoas{display:flex;gap:8px;flex-wrap:wrap}
+select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+.pessoas button{text-align:left;line-height:1.25}.pessoas small{display:block;color:var(--mut);font-size:.72rem}
+.pessoas button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.pessoas button[aria-pressed=true] small{color:#c3d3ee}
+.grade{display:grid;gap:14px}
+@media(min-width:820px){.grade{grid-template-columns:5fr 7fr;align-items:start}}
+.coluna{display:grid;gap:14px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(16,38,74,.06);min-width:0}
+h2{font-size:1rem;margin:0 0 8px}
+.mut{color:var(--mut);font-size:.875rem}
+.big{font-size:2.3rem;font-weight:750;letter-spacing:-.02em;color:var(--navy)}
+.res{display:inline-block;font-weight:650;margin:10px 0 4px;padding:8px 12px;border-radius:10px;background:var(--bg)}
+.lina-topo{display:flex;gap:10px;align-items:center}.lina-topo h2{margin:0}
+.av{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.row{display:grid;grid-template-columns:112px 1fr 108px;gap:8px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 4px;text-align:left;background:none;font-size:.875rem}
+.row[aria-expanded=true]{background:var(--hl)}
+.trilho{position:relative;height:20px}
+.barra{position:absolute;top:0;bottom:0;min-width:2px;border-radius:4px}
+.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.origem{border-left:3px solid var(--up);background:var(--hl);padding:8px 12px;margin:4px 0 8px;font-size:.85rem}
+.origem code{font-size:.8rem;color:var(--mut)}
+.meses{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:12px 0}
+.meses button{padding:0;border:0;background:none;display:grid;grid-template-rows:60px 60px 20px;border-radius:6px;font-size:.7rem;color:var(--mut)}
+.meses button[aria-pressed=true]{background:var(--hl);color:var(--ink);font-weight:700}
+.meses i{display:block;margin:0 auto;width:60%;max-width:24px}
+.meses .p{align-self:end;border-bottom:1px solid var(--line);height:60px;display:flex;align-items:flex-end}
+.meses .p i{background:var(--up);border-radius:4px 4px 0 0}.meses .n i{background:var(--down);border-radius:0 0 4px 4px}
+table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:8px 4px;text-align:right}td:first-child,th:first-child{text-align:left}#ano td+td{white-space:nowrap}
+.scroll{overflow-x:auto}
+.opc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#go,#again{background:var(--navy);color:#fff;border-color:var(--navy)}
+#termos details{border-bottom:1px solid var(--line);padding:12px 0}#termos summary{cursor:pointer;font-weight:600}.ex{background:var(--hl);border-radius:10px;padding:10px 12px;font-size:.9rem}
+[data-modo][aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.passo{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.passo b{white-space:nowrap}.passo.sobe{border-left:6px solid var(--up)}.passo.desce{border-left:6px solid var(--down)}.passo.total{background:var(--hl)}
+#perguntas button{text-align:left;font-size:.875rem}
+.conta{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(104px,auto);gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 4px;background:none;text-align:left;font-size:.85rem;font-variant-numeric:tabular-nums}
+.conta span+span{text-align:right;white-space:nowrap}.conta small{display:block;color:var(--up);font-size:.72rem}
+.conta.cab{color:var(--mut);font-size:.72rem}.conta.fim{background:var(--hl);font-weight:700}
+.ver{margin-top:8px;font-size:.8rem}
+tr.grupo th{text-align:left;background:var(--bg);padding-top:14px}tr.marcada{background:#fff3c4}
+.pauta{display:block;border-bottom:1px solid var(--line);height:34px}
+@media print{header,.filtros,main>.mut,.opc,#relatorioaba>h2{display:none!important}body{background:#fff}.card{border:0;box-shadow:none;padding:0}}
+.eixo{display:flex;justify-content:space-between;color:var(--mut);font-size:.75rem;margin-top:6px}
+.g{margin:10px 0}.gt{display:flex;justify-content:space-between;gap:8px;font-size:.85rem}.gb{position:relative;height:18px;margin-top:3px}
+.gb:before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:2px solid var(--tot)}.gb i{position:absolute;top:0;bottom:0;min-width:2px}
+.conta{grid-template-columns:minmax(0,1fr) auto auto}
+#amais{background:#fff;color:var(--navy)}#amais[aria-pressed=true]{background:#7db3f5}
+@media(max-width:520px){.conta{grid-template-columns:1fr 1fr}.conta>span:first-child{grid-column:1/-1}.conta>span:nth-child(2){text-align:left}}
+h3{font-size:1rem}.lado{margin:12px 0}.corda{display:flex;gap:2px;height:34px;background:var(--bg);border-radius:8px;overflow:hidden;margin:4px 0}
+.corda i{display:block;min-width:3px;color:#fff;font-style:normal;font-size:.75rem;line-height:34px;text-align:center;white-space:nowrap;overflow:hidden}
+.fichas{display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem}.fichas span{border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.placar{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px}.real{margin-top:24px;border:2px dashed var(--line);border-radius:12px;padding:14px}.real li{margin:8px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="marca"><h1>Compasso<small>Seu mês em 30 segundos</small></h1><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button id="amais" aria-pressed="false" style="font-size:.8rem">A+ Aumentar letra</button><a href="sobre.html" style="color:#cfe0fb;font-size:.85rem">Sobre o projeto</a><span class="selo">Protótipo · dados FICTÍCIOS · não é recomendação</span></span></div>
+  <nav role="tablist">
+    <button role="tab" data-aba="inicio" aria-selected="true">Visão geral</button>
+    <button role="tab" data-aba="extratoaba" aria-selected="false">Extrato</button>
+    <button role="tab" data-aba="anoaba" aria-selected="false">Meu ano</button>
+    <button role="tab" data-aba="relatorioaba" aria-selected="false">Relatório</button>
+    <button role="tab" data-aba="aprenderaba" aria-selected="false">Aprender</button>
+    <button role="tab" data-aba="testeaba" aria-selected="false">Teste de compreensão</button>
+  </nav>
+</div></header>
+<main>
+<div class="mut" style="margin-bottom:10px">Investimento deste extrato: <b>Fundo Global Exemplo</b> (fictício, em dólar). Todas as cotas são deste único fundo.</div>
+<div class="filtros"><div class="pessoas" id="perfil" aria-label="Investidor fictício"></div><select id="mes" aria-label="Mês"></select></div>
+<div class="grade" id="inicio">
+  <div class="coluna">
+    <section class="card" id="resumo" aria-live="polite"></section>
+    <section class="card"><div class="lina-topo"><span class="av" aria-hidden="true">L</span><div><h2>Lina explica</h2><div class="mut">Sua guia neste extrato</div></div></div><div id="lina"></div><button id="ouvir">🔊 Ouvir a Lina</button></section>
+    <section class="card"><h2>Pergunte à Lina</h2><div class="mut">Sobre os 12 meses, de dez/2025 a nov/2026.</div><div class="opc" id="perguntas"></div><div id="resposta" aria-live="polite"></div></section>
+  </div>
+  <section class="card"><h2>Por que mudou?</h2><div class="opc" role="group" aria-label="Modo de leitura"><button data-modo="simples" aria-pressed="true">Simples</button><button data-modo="detalhado" aria-pressed="false">Detalhado</button></div><div id="simples"></div><div id="detalhado" hidden><div id="grafico"></div><div class="mut" style="margin-top:16px">Toque em uma mudança para ver a conta.</div><div id="ponte"></div></div><p class="mut" id="confere"></p></section>
+</div>
+<section class="card" id="extratoaba" hidden><h2>Extrato original do mês</h2><div class="scroll" id="extrato"></div>
+<div class="real"><h2>Numa versão real, como o extrato chegaria?</h2><p class="mut">Proposta para o futuro. <b>Nada disto funciona neste protótipo</b>, que usa só dados fictícios.</p>
+<ol><li><b>A instituição envia os dados.</b> A pessoa entra na conta e o extrato já está lá. É o caminho principal que propomos.</li>
+<li><b>A pessoa envia o PDF.</b> O sistema leria o arquivo e pediria para conferir os valores.</li>
+<li><b>Open Finance.</b> A pessoa autorizaria o compartilhamento. Falta verificar se cobre este tipo de investimento no exterior.</li></ol></div></section>
+<section class="card" id="anoaba" hidden><h2>Ganhou ou perdeu em cada mês</h2><div class="mut">Acima da linha ganhou, abaixo perdeu. Toque em um mês para abrir.</div><div class="meses" id="barras"></div><div class="scroll" id="ano"></div></section>
+<section class="card" id="relatorioaba" hidden><h2>Relatório para guardar ou levar a quem te orienta</h2><div class="opc"><button id="imprimir">Salvar em PDF / imprimir</button><button id="copiar">Copiar texto</button></div><div id="relatorio"></div></section>
+<section class="card" id="aprenderaba" hidden><h2>Aprender com a Lina</h2><div class="mut">Toque em um termo. Cada um vem com o exemplo do investidor e do mês escolhidos.</div><div id="termos"></div></section>
+<section class="card" id="testeaba" hidden><h2>Teste dos 30 segundos</h2><div id="teste"></div></section>
+</main>
+<script src="dados.js"></script>
+<script src="motor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
